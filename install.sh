@@ -25,5 +25,5 @@ ollama pull bge-m3 || echo "bge-m3를 받지 못했습니다. 기억 검색은 �
 for b in claude-local cl; do cp "$SRC/bin/$b" "$HOME/.local/bin/$b"; chmod +x "$HOME/.local/bin/$b"; done
 echo
 echo "설치 완료. 실행: claude-local   이어 가기: cl   (~/.local/bin 이 PATH에 있어야 합니다)"
-echo "권장: Ollama가 30분 뒤 모델을 내려 다시 읽느라 멈추지 않게 유지 시간을 늘리세요."
+echo "권장: Ollama가 5분 동안 안 쓰면 모델을 내려 다시 읽느라 멈추지 않게 유지 시간을 늘리세요."
 echo "  launchctl setenv OLLAMA_KEEP_ALIVE 4h   그다음 Ollama 앱을 다시 시작"

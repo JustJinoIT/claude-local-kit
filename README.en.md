@@ -28,7 +28,7 @@ All criteria were written down before measuring. Every later change and its reas
 
 | | OLD | NEW | note |
 |---|---|---|---|
-| First-request input tokens (median) | 11,438 | 7,999 | |
+| First-request input tokens (median, 50 pairs) | 11,450 | 8,030 | |
 | Wall time per question (median, 50 pairs, ABBA order) | 90.4s | 56.4s | NEW faster in 42/50, Wilcoxon p<0.001 |
 | Cold prompt read (6 interleaved pairs) | 38.2s | 27.8s | NEW faster in all 6 |
 | Memory questions answered correctly (blind, 45) | 20 | 37 | only OLD right: 4, only NEW right: 21, McNemar p<0.001 |
@@ -61,7 +61,7 @@ What it installs:
 - `~/.local/bin/claude-local` and `~/.local/bin/cl`
 - Ollama models `<model>-64k` and `bge-m3` (about 0.7GB)
 
-Recommended: by default, Ollama unloads the model after 30 minutes and stalls while reloading it. Raise the keep-alive time:
+Recommended: by default, Ollama unloads a model after 5 minutes idle (`ollama serve --help`) and stalls while reloading it. Raise the keep-alive time:
 
 ```sh
 launchctl setenv OLLAMA_KEEP_ALIVE 4h   # then restart the Ollama app
