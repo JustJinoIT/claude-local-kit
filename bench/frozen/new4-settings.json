@@ -1,0 +1,52 @@
+{
+ "permissions": {
+  "defaultMode": "default",
+  "deny": [
+   "Read(**/.env)",
+   "Read(**/.env.*)",
+   "Read(**/*.pem)",
+   "Read(**/*.key)",
+   "Bash(cat *.env*)",
+   "mcp__claude-mem__build_corpus",
+   "mcp__claude-mem__dumb_search",
+   "mcp__claude-mem__get_tool_uses",
+   "mcp__claude-mem__important_workflow",
+   "mcp__claude-mem__list_corpora",
+   "mcp__claude-mem__prime_corpus",
+   "mcp__claude-mem__query_corpus",
+   "mcp__claude-mem__rebuild_corpus",
+   "mcp__claude-mem__reprime_corpus",
+   "mcp__claude-mem__smart_outline",
+   "mcp__claude-mem__smart_search",
+   "mcp__claude-mem__smart_unfold",
+   "Skill(claude-api)",
+   "Skill(workflow-authoring)",
+   "Skill(run-skill-generator)",
+   "Skill(plugin-authoring)",
+   "Skill(batch)",
+   "Skill(fewer-permission-prompts)",
+   "Skill(update-config)",
+   "Skill(doctor)",
+   "Skill(loop)",
+   "Skill(deep-research)"
+  ]
+ },
+ "hooks": {
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 ~/.claude/router/route.py"
+     },
+     {
+      "type": "command",
+      "command": "RECALL_MEM_DIR=$HOME/.claude/projects/-Users-USER/memory RECALL_CACHE=$BENCH/results/recall2_cache_dev.json python3 $BENCH/frozen/recall4.py",
+      "timeout": 30
+     }
+    ]
+   }
+  ]
+ },
+ "autoMemoryEnabled": false
+}

@@ -1,0 +1,23 @@
+{
+ "_note": "개인 기억으로 만든 문제·답 원문은 공개하지 않는다. 집계 숫자만. 상세 기준과 변경 이유는 PREREGISTRATION.md 변경 기록.",
+ "env": {"machine": "Apple M5, 16GB", "ollama_model": "qwen3.5:9b Q4_K_M, num_ctx 65536", "embedding": "bge-m3"},
+ "H1_retrieval_set4_heldout": {"n_memory": 45, "n_none": 20,
+   "answer_in_context": {"v1_keyword": 17, "v2_embed_gated": 30, "v5_final": 36, "v5_no_embedding": 25},
+   "gold_file_hit": {"v1_keyword": 24, "v2_embed_gated": 36, "v5_final": 43, "v5_no_embedding": 34},
+   "none_injected": {"v1_keyword": 10, "v2_embed_gated": 8, "v5_final": 20}},
+ "H2_end_to_end_set2": {"pairs": 25, "memory_correct_of_20": {"old": 13, "new": 17}, "mcnemar_p": 0.125,
+   "median_seconds": {"old": 78.9, "new": 55.9}, "new_faster_pairs": 21, "wilcoxon_p": 0.005},
+ "H2b_end_to_end_set4_heldout": {"pairs": 25, "memory_correct_of_20": {"old": 11, "new5": 17}, "discordant": {"old_only": 3, "new_only": 9}, "mcnemar_p": 0.146,
+   "fabricated": {"old": 4, "new5": 2}, "median_seconds": {"old": 90.2, "new5": 57.9}, "new_faster_pairs": 21, "wilcoxon_p": 0.0014,
+   "median_first_input_tokens": {"old": 11438, "new5": 7999}},
+ "H2c_end_to_end_set4_heldout_rest": {"pairs": 25, "memory_correct_of_25": {"old": 9, "new5": 20}, "discordant": {"old_only": 1, "new_only": 12}, "mcnemar_p": 0.0034,
+   "fabricated": {"old": 7, "new5": 1}, "median_seconds": {"old": 90.6, "new5": 55.3}, "new_faster_pairs": 21, "wilcoxon_p": 0.0051,
+   "median_first_input_tokens": {"old": 11453, "new5": 8071}, "judge_agreement": "49/50 (Sonnet NEW5 21, Opus NEW5 20; Opus reported)"},
+ "H2b_plus_H2c_pooled": {"memory_questions": 45, "correct": {"old": 20, "new5": 37}, "wilson95": {"old": [0.31, 0.59], "new5": [0.69, 0.91]},
+   "discordant": {"old_only": 4, "new_only": 21}, "mcnemar_p": 0.0009, "fabricated": {"old": 11, "new5": 3},
+   "timing_pairs": 50, "median_seconds": {"old": 90.4, "new5": 56.4}, "new_faster_pairs": 42, "wilcoxon_p": 0.00002},
+ "H3b_cold_read_interleaved": {"pairs": 6, "old_seconds": [30.6, 33.8, 38.4, 38.1, 39.3, 39.0], "new_seconds": [22.3, 22.3, 27.5, 28.0, 28.3, 28.7],
+   "input_tokens": {"old": 12297, "new": 8751}},
+ "H5_coding_tasks_new5": {"runs": 10, "success": 8, "test_file_edits": 0},
+ "real_prompts_heldout_v5": {"n": 40, "injected": 37, "helpful": 8, "neutral": 23, "misleading": 9}
+}

@@ -1,0 +1,16 @@
+{
+ "autoMemoryEnabled": false,
+ "hooks": {
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"${CLAUDE_LOCAL_KIT:-$HOME/.claude-local-kit}/recall.py\"",
+      "timeout": 30
+     }
+    ]
+   }
+  ]
+ }
+}

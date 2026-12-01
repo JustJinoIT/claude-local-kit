@@ -1,0 +1,12 @@
+{
+ "mcpServers": {
+  "crosscheck": {
+   "type": "stdio",
+   "command": "$HOME/dev/_active/crosscheck_mcp/venv/bin/python",
+   "args": [
+    "$HOME/dev/_active/crosscheck_mcp/server.py"
+   ],
+   "env": {}
+  }
+ }
+}

@@ -1,0 +1,96 @@
+# claude-local-kit
+
+[한국어](README.md)
+
+Run Claude Code against a **local Ollama model on a 16GB Apple Silicon Mac**, and keep using your Claude Code memory.
+
+- `claude-local` launches Claude Code on a local model (default `qwen3.5:9b`, 64k context). It does not change your normal Claude Code settings.
+- **Memory recall hook.** It does not load your whole memory index (`~/.claude/projects/<dir>/memory/`) into the prompt. On each prompt it attaches only the relevant lines.
+- `cl` helps when a Claude session stops, for example at a usage limit. It builds a handoff note from the last Claude conversation in the current folder, then continues in local mode.
+
+This is a personal project, not an official Anthropic tool.
+
+Everything runs on your machine (Ollama on `127.0.0.1`). Nothing is sent anywhere else.
+
+## Why
+
+Loading the full memory index made every local request about 11.4k tokens before the user's question. A 9B model on a 16GB Mac takes tens of seconds just to read that, and the index rarely contains the actual answer.
+
+The hook picks relevant memory lines with a local embedding model (bge-m3) plus keyword search, and attaches only those.
+
+## Results (summary)
+
+All criteria were written down before measuring. Every later change and its reason is logged in [bench/PREREGISTRATION.md](bench/PREREGISTRATION.md), including results that were unfavorable or not significant.
+
+- Setup: MacBook (Apple M5, 16GB), Ollama, `qwen3.5:9b` Q4_K_M, 64k context.
+- OLD is the previous setup, which loads the full memory index. NEW is this kit.
+- Questions were written by a separate agent that never saw the retrieval code. Question sets used for tuning were retired, and final numbers come from a never-seen set, scored once.
+
+| | OLD | NEW | note |
+|---|---|---|---|
+| First-request input tokens (median) | 11,438 | 7,999 | |
+| Wall time per question (median, 50 pairs, ABBA order) | 90.4s | 56.4s | NEW faster in 42/50, Wilcoxon p<0.001 |
+| Cold prompt read (6 interleaved pairs) | 38.2s | 27.8s | NEW faster in all 6 |
+| Memory questions answered correctly (blind, 45) | 20 | 37 | only OLD right: 4, only NEW right: 21, McNemar p<0.001 |
+| Fabricated answers (45) | 11 | 3 | |
+| Answer present in attached memory (45 held-out) | — | 36/45 | earlier keyword hook: 17/45 |
+
+Two judges (Sonnet and Opus) graded independently without knowing which answer came from which setup. They agreed on 89 of 90 verdicts; for the one disagreement the stricter verdict (Opus) is used.
+
+The first 20 questions pointed the same way (11→17) but were not significant (p=0.15). So a follow-up was preregistered and 25 unused questions were measured (9→20, p=0.003). The 50 timing pairs are those 45 questions plus 5 unrelated questions.
+
+On 40 randomly chosen real prompts, the attached memory was also checked against the memory files:
+
+- helpful 8, neutral 23, potentially misleading 9
+- Most misleading cases came from memory files that keep an outdated fact next to its update.
+- Each attached line therefore carries its date, along with a note to verify old facts before acting.
+- Keeping memory files tidy (edit the old line instead of appending) helps most.
+
+## Install
+
+Requirements: macOS, [Ollama](https://ollama.com), Claude Code, python3 (no extra packages)
+
+```sh
+git clone <this repo> && cd claude-local-kit
+./install.sh              # default model qwen3.5:9b; or ./install.sh <ollama model>
+```
+
+What it installs:
+
+- `~/.claude-local-kit/`: hook, settings and rules. Existing files are backed up, and a `rules.md` you edited is kept.
+- `~/.local/bin/claude-local` and `~/.local/bin/cl`
+- Ollama models `<model>-64k` and `bge-m3` (about 0.7GB)
+
+Recommended: by default, Ollama unloads the model after 30 minutes and stalls while reloading it. Raise the keep-alive time:
+
+```sh
+launchctl setenv OLLAMA_KEEP_ALIVE 4h   # then restart the Ollama app
+```
+
+Uninstall: `./uninstall.sh` moves everything to the Trash. Ollama models are kept; remove them with `ollama rm` if you want.
+
+## Use
+
+```sh
+claude-local          # local mode in the current folder
+cl                    # continue an interrupted Claude session here, in local mode
+cl --dry-run          # only write the handoff note and print its path
+```
+
+The recall hook needs no setup. It finds the memory folder for the current project automatically.
+
+- The first time, it embeds the memory lines in the background, and that turn uses keyword search only.
+- After that, recall takes about 0.7s per prompt.
+
+## Tests and reproduction
+
+```sh
+python3 -m pytest -q tests
+cd bench && ./run_sample.sh     # retrieval accuracy on a public, fictional memory set
+```
+
+`bench/` contains the measurement scripts, pinned configs with hashes, and aggregated results. The original questions were built from personal memory, so they are not published. The fictional sample set lets anyone run the same procedure.
+
+## License
+
+MIT

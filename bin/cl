@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""cl — Claude 세션이 끊겼을 때(토큰 소진 등) 같은 폴더에서 로컬 모드로 이어 간다.
+
+1) 이 폴더의 가장 최근 Claude 대화 기록(~/.claude/projects/<폴더>/*.jsonl)을 찾는다(로컬 모델 대화는 건너뜀)
+2) 목표·최근 요청·마지막 답·고친 파일만 뽑아 짧은 인계 메모를 만든다(외부 통신 없음)
+3) claude-local을 실행하고, 첫 메시지에 그 메모를 담아 이어 가라고 한다
+
+사용: cl            # 지금 폴더
+      cl --dry-run  # 메모만 만들고 경로 출력
+      cl -p         # 비대화로 한 번만 실행(나머지 인자는 claude-local에 그대로 전달)
+"""
+import glob, json, os, re, sys, time
+
+MAX_CHARS = 6000
+SKIP_TEXT = re.compile(r"^<[a-z][a-z-]*[ />]|^\[Request interrupted")
+
+
+def slug(path):
+    return re.sub(r"[^A-Za-z0-9]", "-", path)
+
+
+def text_of(content):
+    if isinstance(content, str):
+        return content
+    out = []
+    for c in content or []:
+        if isinstance(c, dict) and c.get("type") == "text":
+            out.append(c.get("text", ""))
+    return "\n".join(out)
+
+
+def read(path):
+    rows = []
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                pass
+    return rows
+
+
+def is_claude(rows):
+    for r in rows:
+        if r.get("type") == "assistant":
+            m = (r.get("message") or {}).get("model", "")
+            if m and not m.startswith("<"):
+                return m.startswith("claude-")
+    return False
+
+
+def latest_transcript(cwd, projects):
+    files = sorted(glob.glob(os.path.join(projects, slug(cwd), "*.jsonl")), key=os.path.getmtime, reverse=True)
+    for f in files[:30]:
+        rows = read(f)
+        if is_claude(rows):
+            return f, rows
+    return None, []
+
+
+def build_memo(path, rows):
+    prompts, answers, files, summary = [], [], [], ""
+    for r in rows:
+        if r.get("isSidechain"):
+            continue
+        msg = r.get("message") or {}
+        if r.get("type") == "user" and msg.get("role") == "user":
+            if r.get("isCompactSummary"):
+                summary = text_of(msg.get("content"))
+                i = summary.find("Summary:")
+                summary = summary[i + 8:].strip() if i >= 0 else summary
+                continue
+            origin = r.get("origin")
+            if r.get("isMeta") or (isinstance(origin, dict) and origin.get("kind") != "human"):
+                continue        # 시스템·하위 에이전트가 넣은 메시지는 사용자 요청이 아니다
+            t = text_of(msg.get("content")).strip()
+            if t and not SKIP_TEXT.match(t):
+                prompts.append(t)
+        elif r.get("type") == "assistant":
+            t = text_of(msg.get("content")).strip()
+            if t:
+                answers.append(t)
+            for c in msg.get("content") or []:
+                if isinstance(c, dict) and c.get("type") == "tool_use" and c.get("name") in ("Edit", "Write", "NotebookEdit"):
+                    p = (c.get("input") or {}).get("file_path")
+                    if p and p not in files:
+                        files.append(p)
+    if not prompts:
+        return None
+    clip = lambda s, n: s if len(s) <= n else s[:n] + " …"
+    parts = [f"# 인계 메모 (Claude 세션 → 로컬 모드)",
+             f"원본 기록: {path}",
+             f"마지막 수정: {time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(path)))}",
+             "", "## 처음 요청", clip(prompts[0], 800)]
+    if summary:
+        parts += ["", "## 앞부분 요약(대화가 길어 자동 요약된 부분)", clip(summary, 1500)]
+    recent = prompts[1:][-6:]
+    if recent:
+        parts += ["", "## 최근 요청(오래된 것 → 최신)"] + [f"- {clip(p, 400)}" for p in recent]
+    if answers:
+        parts += ["", "## Claude의 마지막 답"] + [clip(a, 900) for a in answers[-2:]]
+    if files:
+        parts += ["", "## 이 세션에서 고친 파일"] + [f"- {p}" for p in files[-15:]]
+    parts += ["", "## 이어 가는 방법",
+              "- 위 내용은 요약이다. 확실하지 않으면 원본 기록이나 파일을 직접 확인하고 나서 행동한다.",
+              "- 마지막 답에서 '다음에 할 일'이 있으면 그것부터, 없으면 사용자에게 무엇을 이어 갈지 묻는다."]
+    memo = "\n".join(parts)
+    return memo[:MAX_CHARS]
+
+
+def main(argv):
+    cwd = os.getcwd()
+    home = os.path.expanduser("~")
+    projects = os.path.join(home, ".claude", "projects")
+    path, rows = latest_transcript(cwd, projects)
+    if not path:
+        print("이 폴더에서 이어 갈 Claude 대화 기록을 찾지 못했습니다. 그냥 claude-local 을 실행하세요.", file=sys.stderr)
+        return 1
+    memo = build_memo(path, rows)
+    if not memo:
+        print("대화 기록에 사용자 요청이 없습니다.", file=sys.stderr)
+        return 1
+    kit = os.environ.get("CLAUDE_LOCAL_KIT", os.path.join(home, ".claude-local-kit"))
+    out_dir = os.path.join(kit, "handoff")
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, slug(cwd).strip("-")[-80:] + ".md")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(memo + "\n")
+    if "--dry-run" in argv:
+        print(out)
+        return 0
+    # 메모를 경로로 주면 작은 모델이 긴 경로를 잘못 옮겨 적어 못 읽는 경우가 있었다(실측). 내용을 직접 넣는다.
+    first = ("이전 Claude 세션에서 이어 간다. 아래 인계 메모를 보고, 지금 상황과 다음 할 일을 3줄로 말한 뒤 이어서 해.\n\n"
+             + memo + f"\n\n(메모 파일: {out})")
+    rest = [a for a in argv if a != "--dry-run"]       # 예: cl -p  (비대화 실행, 테스트용)
+    launcher = os.environ.get("CLAUDE_LOCAL_BIN", "claude-local")
+    try:
+        os.execvp(launcher, ["claude-local", *rest, first])
+    except FileNotFoundError:
+        print(f"{launcher} 실행 파일을 찾지 못했습니다(install.sh 로 설치하거나 PATH에 ~/.local/bin 추가). 인계 메모: {out}", file=sys.stderr)
+        return 127
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

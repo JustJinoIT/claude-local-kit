@@ -1,0 +1,14 @@
+#!/bin/sh
+# Claude Code를 로컬 Ollama 모델로 실행한다. 설정은 install.sh가 ~/.claude-local-kit 에 둔 것을 쓴다.
+KIT="${CLAUDE_LOCAL_KIT:-$HOME/.claude-local-kit}"; export CLAUDE_LOCAL_KIT="$KIT"
+MODEL="${CLAUDE_LOCAL_MODEL:-$(cat "$KIT/model" 2>/dev/null || echo qwen3.5:9b-64k)}"
+CTX="${CLAUDE_LOCAL_CTX:-65536}"
+export CLAUDE_CODE_DISABLE_THINKING=1 CLAUDE_CODE_MAX_CONTEXT_TOKENS="$CTX" \
+  ANTHROPIC_SMALL_FAST_MODEL="$MODEL" ANTHROPIC_DEFAULT_HAIKU_MODEL="$MODEL" \
+  ANTHROPIC_DEFAULT_SONNET_MODEL="$MODEL" ANTHROPIC_DEFAULT_OPUS_MODEL="$MODEL" \
+  CLAUDE_CODE_SUBAGENT_MODEL="$MODEL" CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+  ENABLE_TOOL_SEARCH=true ANTHROPIC_BASE_URL="${CLAUDE_LOCAL_OLLAMA_URL:-http://127.0.0.1:11434}" \
+  ANTHROPIC_AUTH_TOKEN=ollama ANTHROPIC_API_KEY=""
+exec claude --settings "$KIT/settings.json" --mcp-config "$KIT/mcp.json" --strict-mcp-config \
+  --tools Bash Read Edit Write Glob Grep Skill ToolSearch \
+  --model "$MODEL" --append-system-prompt-file "$KIT/rules.md" "$@"

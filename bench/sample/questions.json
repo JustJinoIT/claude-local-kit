@@ -1,0 +1,407 @@
+[
+  {
+    "id": "s01",
+    "type": "memory",
+    "style": "direct",
+    "question": "모아봇 서버 배포할 때 포트 지금 몇 번이야?",
+    "answer": "8443",
+    "alt_answers": [],
+    "gold_file": "project_moabot_deploy.md"
+  },
+  {
+    "id": "s02",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "블로그 자동 발행이 매일 몇 시에 돌아가게 해놨지?",
+    "answer": "08:15",
+    "alt_answers": [],
+    "gold_file": "project_geultok_cron.md"
+  },
+  {
+    "id": "s03",
+    "type": "memory",
+    "style": "vague",
+    "question": "서버 ssh 접속 포트 바꿨던 거 지금 뭐였지",
+    "answer": "2200",
+    "alt_answers": [],
+    "gold_file": "project_dubu_server_setup.md"
+  },
+  {
+    "id": "s04",
+    "type": "memory",
+    "style": "direct",
+    "question": "두부서버 백업 보관 기간 지금 며칠이야?",
+    "answer": "30일",
+    "alt_answers": [],
+    "gold_file": "project_dubu_backup.md"
+  },
+  {
+    "id": "s05",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "물길에서 이상치 판정 기준값 얼마로 올렸더라",
+    "answer": "3.5",
+    "alt_answers": [],
+    "gold_file": "project_mulgil_hackathon.md"
+  },
+  {
+    "id": "s06",
+    "type": "memory",
+    "style": "vague",
+    "question": "해커톤 데모 서버 포트 바뀐 거 뭐였더라",
+    "answer": "9100",
+    "alt_answers": [],
+    "gold_file": "project_mulgil_demo.md"
+  },
+  {
+    "id": "s07",
+    "type": "memory",
+    "style": "direct",
+    "question": "가계부 식비 예산 얼마로 올렸어?",
+    "answer": "45만원",
+    "alt_answers": [],
+    "gold_file": "project_gagyebu_script.md"
+  },
+  {
+    "id": "s08",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "모아봇이 메시지 받는 방식 폴링에서 뭘로 바꿨지?",
+    "answer": "웹훅 방식으로 전환",
+    "alt_answers": [],
+    "gold_file": "project_moabot_overview.md"
+  },
+  {
+    "id": "s09",
+    "type": "memory",
+    "style": "vague",
+    "question": "카드A csv 읽을 때 위에 몇 줄 건너뛰라 했더라",
+    "answer": "skiprows=5",
+    "alt_answers": [],
+    "gold_file": "reference_gagyebu_csv.md"
+  },
+  {
+    "id": "s10",
+    "type": "memory",
+    "style": "direct",
+    "question": "지금 쓰는 Node 버전 몇이야?",
+    "answer": "22.9.0",
+    "alt_answers": [],
+    "gold_file": "reference_dev_tools.md"
+  },
+  {
+    "id": "s11",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "tidy 최신 버전에서 드라이런 기본값이 어떻게 바뀌었지?",
+    "answer": "--dry-run 기본값을 true",
+    "alt_answers": [],
+    "gold_file": "project_tidy_cli.md"
+  },
+  {
+    "id": "s12",
+    "type": "memory",
+    "style": "vague",
+    "question": "데모 서버 재부팅하면 죽던 거 어떻게 해결했더라",
+    "answer": "systemd 유닛 mulgil.service",
+    "alt_answers": [],
+    "gold_file": "project_mulgil_demo.md"
+  },
+  {
+    "id": "s13",
+    "type": "memory",
+    "style": "direct",
+    "question": "가계부 구독 예산 지금 얼마야?",
+    "answer": "7만원",
+    "alt_answers": [],
+    "gold_file": "project_gagyebu_script.md"
+  },
+  {
+    "id": "s14",
+    "type": "memory",
+    "style": "vague",
+    "question": "그때 그 봇 토큰 어디 뒀더라",
+    "answer": "moabot-bot-token",
+    "alt_answers": [],
+    "gold_file": "reference_moabot_token.md"
+  },
+  {
+    "id": "s15",
+    "type": "memory",
+    "style": "direct",
+    "question": "리마인더가 9시간 밀리던 버그 원인이 뭐였지?",
+    "answer": "datetime.utcnow()",
+    "alt_answers": [],
+    "gold_file": "project_moabot_overview.md"
+  },
+  {
+    "id": "s16",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "한 사람이 걸 수 있는 알림 개수 제한 있었나?",
+    "answer": "50개",
+    "alt_answers": [],
+    "gold_file": "project_moabot_overview.md"
+  },
+  {
+    "id": "s17",
+    "type": "memory",
+    "style": "direct",
+    "question": "모아봇 로그 로테이션 backupCount 몇이야?",
+    "answer": "backupCount 3",
+    "alt_answers": [],
+    "gold_file": "project_moabot_overview.md"
+  },
+  {
+    "id": "s18",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "텔레그램 긴 메시지 쪼갤 때 몇 글자씩 잘랐지?",
+    "answer": "3500자 단위",
+    "alt_answers": [],
+    "gold_file": "project_moabot_overview.md"
+  },
+  {
+    "id": "s19",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "인증서 갱신에 certbot 말고 뭐 쓰고 있지?",
+    "answer": "acme.sh",
+    "alt_answers": [],
+    "gold_file": "project_moabot_deploy.md"
+  },
+  {
+    "id": "s20",
+    "type": "memory",
+    "style": "vague",
+    "question": "헬스체크 응답으로 뭐 오면 정상이었지",
+    "answer": "ok-moa",
+    "alt_answers": [],
+    "gold_file": "project_moabot_deploy.md"
+  },
+  {
+    "id": "s21",
+    "type": "memory",
+    "style": "direct",
+    "question": "글톡 Hugo 버전 몇이었어?",
+    "answer": "0.128.2",
+    "alt_answers": [],
+    "gold_file": "project_geultok_pipeline.md"
+  },
+  {
+    "id": "s22",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "블로그 이미지 변환 품질 설정값이 뭐였지?",
+    "answer": "품질 82",
+    "alt_answers": [],
+    "gold_file": "project_geultok_pipeline.md"
+  },
+  {
+    "id": "s23",
+    "type": "memory",
+    "style": "vague",
+    "question": "글 검수 안 하면 발행 안 되게 한 플래그 이름 뭐였지",
+    "answer": "approved: true",
+    "alt_answers": [],
+    "gold_file": "project_geultok_pipeline.md"
+  },
+  {
+    "id": "s24",
+    "type": "memory",
+    "style": "direct",
+    "question": "글톡 하루 최대 발행 건수 설정 변수 이름이 뭐야?",
+    "answer": "MAX_PER_DAY=2",
+    "alt_answers": [],
+    "gold_file": "project_geultok_cron.md"
+  },
+  {
+    "id": "s25",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "크론이 한 시간씩 밀리던 거 고친 명령 뭐였어?",
+    "answer": "timedatectl set-timezone Asia/Seoul",
+    "alt_answers": [],
+    "gold_file": "project_geultok_cron.md"
+  },
+  {
+    "id": "s26",
+    "type": "memory",
+    "style": "direct",
+    "question": "블로그 글 제목 길이 제한 얼마야?",
+    "answer": "40자 이내",
+    "alt_answers": [],
+    "gold_file": "feedback_blog_style.md"
+  },
+  {
+    "id": "s27",
+    "type": "memory",
+    "style": "vague",
+    "question": "홈서버 미니PC 무슨 CPU였더라",
+    "answer": "N100",
+    "alt_answers": [],
+    "gold_file": "project_dubu_server_setup.md"
+  },
+  {
+    "id": "s28",
+    "type": "memory",
+    "style": "direct",
+    "question": "fail2ban maxretry 값이 몇이었지?",
+    "answer": "maxretry 4",
+    "alt_answers": [],
+    "gold_file": "project_dubu_server_setup.md"
+  },
+  {
+    "id": "s29",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "정전 대비해서 만든 안전 종료 스크립트 이름이 뭐였지?",
+    "answer": "safe-down.sh",
+    "alt_answers": [],
+    "gold_file": "project_dubu_server_setup.md"
+  },
+  {
+    "id": "s30",
+    "type": "memory",
+    "style": "vague",
+    "question": "rsync 때 NAS 비워질 뻔한 거 막으려고 뭐 넣었더라",
+    "answer": "mountpoint -q",
+    "alt_answers": [],
+    "gold_file": "project_dubu_backup.md"
+  },
+  {
+    "id": "s31",
+    "type": "memory",
+    "style": "direct",
+    "question": "grafana 포트 몇 번이야?",
+    "answer": "3001",
+    "alt_answers": [],
+    "gold_file": "reference_dubu_network.md"
+  },
+  {
+    "id": "s32",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "물길 지도 라이브러리 뭐 쓰기로 했지?",
+    "answer": "leaflet 1.9.4",
+    "alt_answers": [],
+    "gold_file": "project_mulgil_hackathon.md"
+  },
+  {
+    "id": "s33",
+    "type": "memory",
+    "style": "vague",
+    "question": "tidy 되돌리기 기록 파일 어디였더라",
+    "answer": "undo.jsonl",
+    "alt_answers": [],
+    "gold_file": "project_tidy_cli.md"
+  },
+  {
+    "id": "s34",
+    "type": "memory",
+    "style": "vague",
+    "question": "tidy 대량 스캔 얼마나 걸렸더라",
+    "answer": "1.8초",
+    "alt_answers": [],
+    "gold_file": "project_tidy_cli.md"
+  },
+  {
+    "id": "s35",
+    "type": "memory",
+    "style": "paraphrase",
+    "question": "커밋 메시지 길이 제한이 어떻게 됐지?",
+    "answer": "72자 이내",
+    "alt_answers": [],
+    "gold_file": "feedback_commit_rules.md"
+  },
+  {
+    "id": "s36",
+    "type": "none",
+    "style": "none",
+    "question": "파이썬에서 리스트 중복 제거하면서 순서 유지하는 법 알려줘",
+    "answer": "",
+    "alt_answers": [],
+    "gold_file": null
+  },
+  {
+    "id": "s37",
+    "type": "none",
+    "style": "none",
+    "question": "그거 git rebase 하다 충돌났을 때 어떻게 했었지",
+    "answer": "",
+    "alt_answers": [],
+    "gold_file": null
+  },
+  {
+    "id": "s38",
+    "type": "none",
+    "style": "none",
+    "question": "SQL에서 LEFT JOIN이랑 INNER JOIN 차이가 뭐였지",
+    "answer": "",
+    "alt_answers": [],
+    "gold_file": null
+  },
+  {
+    "id": "s39",
+    "type": "none",
+    "style": "none",
+    "question": "그때 docker 이미지 용량 줄이던 방법 뭐였더라",
+    "answer": "",
+    "alt_answers": [],
+    "gold_file": null
+  },
+  {
+    "id": "s40",
+    "type": "none",
+    "style": "none",
+    "question": "정규식으로 이메일 검증하던 거 어떻게 짰었지",
+    "answer": "",
+    "alt_answers": [],
+    "gold_file": null
+  },
+  {
+    "id": "s41",
+    "type": "none",
+    "style": "none",
+    "question": "react useEffect 무한루프 나던 거 어떻게 고쳤었지",
+    "answer": "",
+    "alt_answers": [],
+    "gold_file": null
+  },
+  {
+    "id": "s42",
+    "type": "none",
+    "style": "none",
+    "question": "리눅스에서 열려 있는 포트 확인하는 명령어 뭐더라",
+    "answer": "",
+    "alt_answers": [],
+    "gold_file": null
+  },
+  {
+    "id": "s43",
+    "type": "none",
+    "style": "none",
+    "question": "파이썬 asyncio gather랑 wait 차이 알려줘",
+    "answer": "",
+    "alt_answers": [],
+    "gold_file": null
+  },
+  {
+    "id": "s44",
+    "type": "none",
+    "style": "none",
+    "question": "nginx에서 gzip 켜는 설정 어떻게 하더라",
+    "answer": "",
+    "alt_answers": [],
+    "gold_file": null
+  },
+  {
+    "id": "s45",
+    "type": "none",
+    "style": "none",
+    "question": "그 json 예쁘게 출력하는 jq 옵션 뭐였지",
+    "answer": "",
+    "alt_answers": [],
+    "gold_file": null
+  }
+]
