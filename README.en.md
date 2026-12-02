@@ -43,7 +43,7 @@ On 40 randomly chosen real prompts, the attached memory was also checked against
 
 - helpful 8, neutral 23, potentially misleading 9
 - Most misleading cases came from memory files that keep an outdated fact next to its update.
-- Each attached line therefore carries its date, along with a note to verify old facts before acting.
+- Each attached block therefore shows its file's last-modified date, and the kit's rules tell the model that memory can be outdated and to check that files and commands exist before recommending them.
 - Keeping memory files tidy (edit the old line instead of appending) helps most.
 
 ## Install
