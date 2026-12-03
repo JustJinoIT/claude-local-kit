@@ -241,5 +241,27 @@
    "ollama_new5_reference_other_day": 8
   },
   "note": "Previous pairwise judging of the same Ollama answers gave 20 and 37; 88/90 labels match."
+ },
+ "H6b_H6d_shipped_launcher": {
+  "H6b_mlx_before_fix": {
+   "kit": 26,
+   "C3_same_batch": 32,
+   "p": 0.26,
+   "cause": "launcher loaded user settings (plugins/hooks); first request 8250 vs 3483 tokens"
+  },
+  "H6c_mlx_fixed": {
+   "kit": 36,
+   "C3_same_batch": 32,
+   "p": 0.34,
+   "median_s": 32.4
+  },
+  "H6d_ollama_fixed": {
+   "kit": 36,
+   "NEW5_same_batch": 39,
+   "p": 0.25,
+   "median_s": 43.4
+  },
+  "judge": "Opus, blind A/B vs reference answers",
+  "n": 45
  }
 }

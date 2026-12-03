@@ -66,7 +66,12 @@ On the same Mac I also ran [claude-code-local](https://github.com/nicedreamzapp/
 - Coding tasks, 10 runs each (tests must pass): claude-code-local 16GB tier 0 (9 of 10 runs stopped at the 16K context limit), same server + 9B 64K + hook 3. For reference, this kit got 8 on another day.
 - Peak server memory: 4B bf16 9.7GB, 9B 4bit 6.9GB.
 
-Details and scripts are in `bench/` (H6).
+I also re-ran the same 45 questions through the shipped `claude-local` itself (H6c, H6d), graded blind alongside the measured setups' answers:
+
+- Default mode (Ollama): 36/45. The measured setup got 39/45 in the same grading.
+- `CLAUDE_LOCAL_BACKEND=mlx` (claude-code-local server, 4B, 16K): 36/45. The measured setup (32 in the table) got 32/45 in the same grading.
+
+Details and scripts are in `bench/` (H6 to H6d).
 
 ## Install
 
@@ -103,6 +108,20 @@ The recall hook needs no setup. It finds the memory folder for the current proje
 
 - The first time, it embeds the memory lines in the background, and that turn uses keyword search only.
 - After that, recall takes about 0.7s per prompt.
+
+In local mode, your normal Claude Code user and project settings (plugins, hooks, permissions) are not loaded; only this kit's settings are. On a small model they alone added thousands of tokens to the first request (measured: 8.2k → 3.5k tokens). Reading `.env`, `.pem` and `.key` files is denied.
+
+### Using the claude-code-local server
+
+If you already run the MLX server from [claude-code-local](https://github.com/nicedreamzapp/claude-code-local), keep it running and start:
+
+```sh
+CLAUDE_LOCAL_BACKEND=mlx claude-local
+```
+
+- The server address defaults to `127.0.0.1:4000`; change it with `CLAUDE_LOCAL_URL`.
+- The context limit is read from the server's `/health` (16K on its 16GB tier).
+- That server takes Claude model names (`claude-sonnet-4-6`), so you don't need to change the model name.
 
 ## Tests and reproduction
 

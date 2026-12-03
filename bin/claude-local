@@ -1,14 +1,33 @@
 #!/bin/sh
-# Claude Code를 로컬 Ollama 모델로 실행한다. 설정은 install.sh가 ~/.claude-local-kit 에 둔 것을 쓴다.
+# Claude Code를 로컬 모델로 실행한다. 설정은 install.sh가 ~/.claude-local-kit 에 둔 것을 쓴다.
+#   기본: Ollama (127.0.0.1:11434)
+#   CLAUDE_LOCAL_BACKEND=mlx: claude-code-local의 MLX 서버(127.0.0.1:4000)에 연결
 KIT="${CLAUDE_LOCAL_KIT:-$HOME/.claude-local-kit}"; export CLAUDE_LOCAL_KIT="$KIT"
-MODEL="${CLAUDE_LOCAL_MODEL:-$(cat "$KIT/model" 2>/dev/null || echo qwen3.5:9b-64k)}"
-CTX="${CLAUDE_LOCAL_CTX:-65536}"
+if [ "${CLAUDE_LOCAL_BACKEND:-ollama}" = mlx ]; then
+  URL="${CLAUDE_LOCAL_URL:-http://127.0.0.1:4000}"
+  # 그 서버는 Claude 모델 이름을 받는다. 다른 이름이면 Claude Code가 컨텍스트를 잘못 잡아 첫 요청부터 막힌다.
+  MODEL="${CLAUDE_LOCAL_MODEL:-claude-sonnet-4-6}"
+  # 서버가 알려 주는 컨텍스트 한도를 그대로 쓴다(16GB 등급 기본 16384).
+  SRV_CTX=$(curl -s --max-time 3 "$URL/health" | sed -n 's/.*"max_context": *\([0-9]*\).*/\1/p')
+  CTX="${CLAUDE_LOCAL_CTX:-${SRV_CTX:-16384}}"
+  export CLAUDE_CODE_MAX_OUTPUT_TOKENS="${CLAUDE_CODE_MAX_OUTPUT_TOKENS:-8192}" \
+    CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS="${CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS:-4000}" \
+    BASH_MAX_OUTPUT_LENGTH="${BASH_MAX_OUTPUT_LENGTH:-12000}"
+  AUTH=sk-local
+else
+  URL="${CLAUDE_LOCAL_OLLAMA_URL:-http://127.0.0.1:11434}"
+  MODEL="${CLAUDE_LOCAL_MODEL:-$(cat "$KIT/model" 2>/dev/null || echo qwen3.5:9b-64k)}"
+  CTX="${CLAUDE_LOCAL_CTX:-65536}"
+  AUTH=ollama
+fi
 export CLAUDE_CODE_DISABLE_THINKING=1 CLAUDE_CODE_MAX_CONTEXT_TOKENS="$CTX" \
   ANTHROPIC_SMALL_FAST_MODEL="$MODEL" ANTHROPIC_DEFAULT_HAIKU_MODEL="$MODEL" \
   ANTHROPIC_DEFAULT_SONNET_MODEL="$MODEL" ANTHROPIC_DEFAULT_OPUS_MODEL="$MODEL" \
   CLAUDE_CODE_SUBAGENT_MODEL="$MODEL" CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
-  ENABLE_TOOL_SEARCH=true ANTHROPIC_BASE_URL="${CLAUDE_LOCAL_OLLAMA_URL:-http://127.0.0.1:11434}" \
-  ANTHROPIC_AUTH_TOKEN=ollama ANTHROPIC_API_KEY=""
-exec claude --settings "$KIT/settings.json" --mcp-config "$KIT/mcp.json" --strict-mcp-config \
+  ENABLE_TOOL_SEARCH=true ANTHROPIC_BASE_URL="$URL" \
+  ANTHROPIC_AUTH_TOKEN="$AUTH" ANTHROPIC_API_KEY=""
+# 평소 Claude Code의 사용자·프로젝트 설정(플러그인·훅)은 불러오지 않는다. 작은 모델에는 그 내용만으로
+# 첫 요청이 수천 토큰 늘어난다(측정: 8.2k → 3.5k). 측정도 이 조건(--setting-sources "")으로 했다.
+exec claude --setting-sources "" --settings "$KIT/settings.json" --mcp-config "$KIT/mcp.json" --strict-mcp-config \
   --tools Bash Read Edit Write Glob Grep Skill ToolSearch \
   --model "$MODEL" --append-system-prompt-file "$KIT/rules.md" "$@"
