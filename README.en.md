@@ -62,8 +62,8 @@ On the same Mac I also ran [claude-code-local](https://github.com/nicedreamzapp/
 
 - claude-code-local's 16GB tier runs `--bare`, which turns memory off by design. The 7 means that setup, as shipped, rarely answers questions about your past work.
 - On the same server and model, adding the recall hook took correct answers from 7 to 32 (McNemar p<0.0001).
-- This kit's default (Ollama 9B) had the most correct answers, 38 vs 28 for MLX 9B (p=0.02).
-- Coding tasks, 10 runs each (tests must pass): claude-code-local 16GB tier 0, MLX 9B + hook 3, this kit 8 (measured on another day).
+- This kit's default (Ollama 9B) had the most correct answers (38 vs 28 for the same server with 9B, p=0.02). claude-code-local's server rewrites the system prompt and tool descriptions, and the Ollama answers are from another day, so don't read this as "MLX is worse than Ollama".
+- Coding tasks, 10 runs each (tests must pass): claude-code-local 16GB tier 0 (9 of 10 runs stopped at the 16K context limit), same server + 9B 64K + hook 3. For reference, this kit got 8 on another day.
 - Peak server memory: 4B bf16 9.7GB, 9B 4bit 6.9GB.
 
 Details and scripts are in `bench/` (H6).
