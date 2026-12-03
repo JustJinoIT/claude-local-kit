@@ -46,6 +46,28 @@ On 40 randomly chosen real prompts, the attached memory was also checked against
 - Each attached block therefore shows its file's last-modified date, and the kit's rules tell the model that memory can be outdated and to check that files and commands exist before recommending them.
 - Keeping memory files tidy (edit the old line instead of appending) helps most.
 
+## Compared with claude-code-local
+
+On the same Mac I also ran [claude-code-local](https://github.com/nicedreamzapp/claude-code-local) (commit 1a5482a, MLX server) on the same 45 questions. For each question the six answers were shuffled and graded blind by two models (264 of 270 labels agree; Opus labels below).
+
+| Setup | Correct (45) | Fabricated | Time (median) |
+|---|---|---|---|
+| claude-code-local 16GB tier as shipped (Qwen3.5-4B bf16, 16K, `--bare`) | 7 | 2 | 55s |
+| Same server + full memory index | 7 | 5 | 119s |
+| Same server + this kit's recall hook | 32 | 3 | 50s |
+| Same server + Qwen3.5-9B 4bit, 64K + hook | 28 | 3 | 28s* |
+| **This kit (Ollama qwen3.5:9b + hook)** | **38** | 1 | 56s* |
+
+\* Measured in a separate block or on another day, so time is for reference only.
+
+- claude-code-local's 16GB tier runs `--bare`, which turns memory off by design. The 7 means that setup, as shipped, rarely answers questions about your past work.
+- On the same server and model, adding the recall hook took correct answers from 7 to 32 (McNemar p<0.0001).
+- This kit's default (Ollama 9B) had the most correct answers, 38 vs 28 for MLX 9B (p=0.02).
+- Coding tasks, 10 runs each (tests must pass): claude-code-local 16GB tier 0, MLX 9B + hook 3, this kit 8 (measured on another day).
+- Peak server memory: 4B bf16 9.7GB, 9B 4bit 6.9GB.
+
+Details and scripts are in `bench/` (H6).
+
 ## Install
 
 Requirements: macOS, [Ollama](https://ollama.com), Claude Code, python3 (no extra packages)
